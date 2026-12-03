@@ -1588,17 +1588,32 @@ textarea[aria-invalid="true"] {
   color: #fff;
 }
 
-/* First-walk offer. Gold matches the kickers; weight matches the buttons. */
+/* New-client special. Gold matches the kickers; weight matches the buttons. */
 .offer-note {
   margin: 0;
+  max-width: 100%;
   color: var(--sea-gold);
   font-size: 1.05rem;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.3;
+}
+
+.offer-note p {
+  margin: 0;
+  color: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.offer-note .offer-note-title {
+  margin-bottom: 2px;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
 }
 
 .hero-actions .offer-note {
   flex-basis: 100%;
+  min-width: 0;
 }
 
 .section-head .offer-note {
