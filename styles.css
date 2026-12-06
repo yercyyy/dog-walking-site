@@ -1,5 +1,5 @@
 /* NDW New York
-   Clean layout: white page, sky bands, blue and rose buttons.
+   New layout, original palette: sand, pine, ocean, teal, coral, and gold.
    Poppins is already on the site, so the page does not wait on a font host. */
 
 @font-face {
@@ -43,17 +43,23 @@
 }
 
 :root {
-  --ink: #191919;
-  --muted: #3c4654;
-  --navy: #183a67;
-  --blue: #0b6fbe;
-  --blue-deep: #085a9b;
-  --sky: #d9f2ff;
-  --sky-card: #eef8ff;
-  --rose: #c21845;
-  --rose-deep: #a31339;
-  --line: #d5e3ef;
-  --paper: #ffffff;
+  --ink: #1b2421;
+  --muted: #3d4a46;
+  --navy: #143f3b;
+  --pine: #143f3b;
+  --teal: #1d6b64;
+  --ocean: #0e6e7a;
+  --blue: #1d6b64;
+  --blue-deep: #0f3d39;
+  --sky: #f6e6c4;
+  --sky-card: #fffdf9;
+  --mint: #e7f3f0;
+  --cream: #f6ead4;
+  --gold: #c4922e;
+  --rose: #e07a5f;
+  --rose-deep: #c46a4e;
+  --line: rgba(20, 63, 59, 0.2);
+  --paper: #fffdf9;
   --max: 1120px;
   --sans: Poppins, "Segoe UI", Helvetica, Arial, sans-serif;
 }
@@ -78,7 +84,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--ink);
-  background: #fff;
+  background: #f4e7cf;
 }
 
 body.nav-lock {
@@ -115,12 +121,12 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--navy);
+  outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: #b9e4ff;
+  background: #f6d7a8;
 }
 
 [id] {
@@ -228,7 +234,8 @@ h2 {
 
 .offer-note {
   margin: 0 0 16px;
-  color: var(--rose);
+  /* Original gold, deepened so it stays readable on the sand page. */
+  color: #7a5214;
   font-size: 1.05rem;
   font-weight: 800;
   line-height: 1.35;
@@ -251,22 +258,23 @@ h2 {
 }
 
 .button-primary {
-  background: var(--blue);
+  background: var(--pine);
   color: #fff;
 }
 
 .button-primary:hover {
-  background: var(--blue-deep);
+  background: var(--teal);
   color: #fff;
 }
 
 .button-accent {
-  background: var(--rose);
+  /* Original coral, deepened so white text stays readable. */
+  background: #a85b47;
   color: #fff;
 }
 
 .button-accent:hover {
-  background: var(--rose-deep);
+  background: #914f3d;
   color: #fff;
 }
 
@@ -290,8 +298,9 @@ h2 {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: #fff;
-  border-bottom: 1px solid #e6eef5;
+  background: var(--ocean);
+  border-bottom: 1px solid #0a5560;
+  color: #fff;
 }
 
 .header-inner {
@@ -308,7 +317,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--navy);
+  color: #fff;
   text-decoration: none;
   font-weight: 800;
   flex: none;
@@ -318,8 +327,8 @@ h2 {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--sky);
-  color: var(--navy);
+  background: #fff;
+  color: var(--ocean);
   display: grid;
   place-items: center;
 }
@@ -341,7 +350,7 @@ h2 {
 }
 
 .site-nav a {
-  color: var(--navy);
+  color: #fff;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
@@ -350,7 +359,7 @@ h2 {
 }
 
 .site-nav a:hover {
-  background: var(--sky);
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .header-phone {
@@ -358,14 +367,15 @@ h2 {
   white-space: nowrap;
 }
 
-.site-nav .button,
-.site-nav .button:visited,
-.site-nav .button:hover {
-  color: #fff;
+.site-nav .button-primary,
+.site-nav .button-primary:visited,
+.site-nav .button-primary:hover {
+  background: var(--cream);
+  color: var(--pine);
 }
 
 .site-nav .button-primary:hover {
-  background: var(--blue-deep);
+  background: #fffaf2;
 }
 
 .nav-toggle {
@@ -377,7 +387,7 @@ h2 {
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: var(--navy);
+  color: #fff;
   cursor: pointer;
 }
 
@@ -586,12 +596,12 @@ h2 {
 
 .price-top {
   padding: 16px 18px 14px;
-  background: var(--blue);
+  background: var(--ocean);
   color: #fff;
 }
 
 .price-card.is-feature {
-  background: var(--blue);
+  background: var(--pine);
   color: #fff;
 }
 
@@ -754,7 +764,7 @@ h2 {
   margin: 0;
   padding: 28px 18px 24px;
   text-align: center;
-  background: var(--sky-card);
+  background: var(--mint);
   border-radius: 22px;
 }
 
@@ -880,13 +890,13 @@ h2 {
   min-height: 96px;
   padding: 18px 22px;
   border-radius: 18px;
-  background: var(--sky);
+  background: var(--mint);
   text-decoration: none;
   color: var(--navy);
 }
 
 .reach-card:hover {
-  background: #c9ecff;
+  background: #d7ebe6;
 }
 
 .contact-kicker {
@@ -963,7 +973,7 @@ textarea {
   font-size: 1rem;
   color: var(--ink);
   background: #fff;
-  border: 1.5px solid #c5d3e0;
+  border: 1.5px solid rgba(20, 63, 59, 0.28);
   border-radius: 12px;
   padding: 12px 14px;
   min-height: 48px;
@@ -983,7 +993,7 @@ textarea[aria-invalid="true"] {
 
 .field-error {
   margin: 6px 0 0;
-  color: var(--rose-deep);
+  color: #8a3e24;
   font-size: 0.92rem;
   font-weight: 700;
 }
@@ -1011,8 +1021,8 @@ textarea[aria-invalid="true"] {
 }
 
 .form-status.is-error {
-  background: #fff1f3;
-  color: var(--rose-deep);
+  background: #fff8f3;
+  color: #8a3e24;
 }
 
 .owner-note {
@@ -1022,8 +1032,8 @@ textarea[aria-invalid="true"] {
 /* Footer */
 
 .site-footer {
-  background: var(--navy);
-  color: #e7f1fb;
+  background: var(--pine);
+  color: #e7f2ef;
   padding: 36px 0 20px;
 }
 
@@ -1396,8 +1406,8 @@ textarea[aria-invalid="true"] {
     align-items: stretch;
     gap: 4px;
     padding: 8px 16px 16px;
-    background: #fff;
-    border-bottom: 1px solid #e6eef5;
+    background: var(--ocean);
+    border-bottom: 1px solid #0a5560;
     max-height: calc(100vh - 74px);
     overflow: auto;
   }
