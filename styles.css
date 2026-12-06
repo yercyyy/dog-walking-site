@@ -497,12 +497,17 @@ a {
     linear-gradient(180deg, #d9f3f6 0%, #f7f4ea 58%, #f3e4c4 100%);
 }
 
-#services {
+#services,
+#why {
   background-color: #f6e6c4;
   background-image:
     url("images/paw-pattern.svg"),
     radial-gradient(circle, rgba(168, 122, 62, 0.22) 0.8px, transparent 1px);
   background-size: 180px 180px, 16px 16px;
+}
+
+#why {
+  padding-bottom: 0;
 }
 
 #area {
@@ -1036,6 +1041,26 @@ textarea[aria-invalid="true"] {
   margin-bottom: 0;
 }
 
+.reason-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.reason-card {
+  align-self: stretch;
+}
+
+.reason-card p {
+  margin: 0;
+}
+
+@media (min-width: 700px) {
+  .reason-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+}
+
 .price-list {
   background: var(--paper);
   border-radius: 28px;
@@ -1049,6 +1074,7 @@ textarea[aria-invalid="true"] {
   grid-template-areas:
     "name rate"
     "desc rate"
+    "included included"
     "notes notes"
     "action action";
   column-gap: 24px;
@@ -1143,6 +1169,48 @@ textarea[aria-invalid="true"] {
   font-weight: 800;
   line-height: 1.25;
   color: var(--ink-soft);
+}
+
+.included {
+  grid-area: included;
+  margin-top: 8px;
+}
+
+.included-label {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.included ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.included li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.included li:last-child {
+  margin-bottom: 0;
+}
+
+.included li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: 0.45em;
+  border-radius: 50%;
+  background: var(--coral);
+  flex: none;
 }
 
 .price-contact {
@@ -1300,6 +1368,7 @@ textarea[aria-invalid="true"] {
     grid-template-areas:
       "name rate"
       "desc desc"
+      "included included"
       "notes notes"
       "action action";
     column-gap: 12px;
@@ -1478,9 +1547,9 @@ textarea[aria-invalid="true"] {
 
 .hero-copy :is(.kicker, .tagline, .lede, h1, .hero-facts, li),
 .about-grid > div:first-child :is(.kicker, h2, p),
-.about-card :is(h3, li),
+.about-card :is(h3, li, p),
 .section-head :is(.kicker, h2, .lede),
-.price-list :is(h3, .price-desc, .rate, .rate strong, .rate span),
+.price-list :is(h3, .price-desc, .rate, .rate strong, .rate span, .included li),
 .area-panel :is(h2, .kicker, .lede, .lede-light, .place-city, .place-state),
 .contact-card :is(.contact-kicker, .contact-value),
 .contact-layout > div:first-child :is(h3, .contact-place, .lede, p),
@@ -1495,6 +1564,7 @@ textarea[aria-invalid="true"] {
 .area-panel .kicker,
 .contact-card .contact-kicker,
 .price-list .price-for,
+.price-list .included-label,
 .area-panel .place-state {
   color: var(--sea-gold);
 }
