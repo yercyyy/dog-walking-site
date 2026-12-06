@@ -137,7 +137,7 @@ function formspreeEndpoint() {
 
     function markCallLinks() {
       const popup = useCallPrompt();
-      document.querySelectorAll("#services .price-contact").forEach(function (link) {
+      document.querySelectorAll("#services .price-contact, a.call-trigger").forEach(function (link) {
         if (popup) {
           link.setAttribute("aria-haspopup", "dialog");
           link.setAttribute("aria-controls", "call-sheet");
@@ -261,7 +261,7 @@ function formspreeEndpoint() {
       markCopied(fallbackCopy(text));
     }
 
-    document.querySelectorAll("#services .price-contact").forEach(function (link) {
+    document.querySelectorAll("#services .price-contact, a.call-trigger").forEach(function (link) {
       link.addEventListener("click", function (event) {
         if (event.defaultPrevented) return;
         if (event.button && event.button !== 0) return;
