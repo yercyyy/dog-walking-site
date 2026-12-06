@@ -241,6 +241,10 @@ h2 {
   line-height: 1.35;
 }
 
+.hero-copy .offer-note {
+  margin-bottom: 0;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
